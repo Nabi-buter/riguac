@@ -20,3 +20,18 @@
 ```bash
 python3 tools/modsprites/build.py
 ```
+
+## 원작 + RIGUAC 통합 시트 (아이템 / 몬스터 / 보스)
+원작 그림은 저장소에 넣지 않고, **각자 PC의 게임 파일로** 시트를 만듭니다.
+
+1. 아이작 설치 폴더(스팀 → 라이브러리 → 우클릭 → 관리 → 로컬 파일 보기)에서
+   `tools/ResourceExtractor/ResourceExtractor.exe` 실행 → `resources` 폴더가 생김
+2. 파이썬 설치 후 `pip install pillow`
+3. 저장소 폴더에서 실행:
+```bash
+python tools/catalog/build_catalog.py --resources "C:/경로/The Binding of Isaac Rebirth/resources"
+```
+리펜턴스 추가 리소스(`resources-dlc3` 등)가 따로 있으면 `--resources`를 한 번 더 붙이세요.
+
+결과: `riguac_catalog/items_sheet.png`, `monsters_sheet.png`, `bosses_sheet.png`
+(RIGUAC 그림이 맨 앞 페이지, 그 뒤에 원작. 이 폴더는 깃에 올라가지 않습니다.)
